@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    compileSdk 31
+
+    defaultConfig {
+        applicationId "edu.csuci.collisiontest"
+        minSdk 16
+        targetSdk 31
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // Reuse existing Eclipse/Ant project layout under trunk
+    sourceSets {
+        main {
+            java.srcDirs = ['trunk/src']
+            res.srcDirs = ['trunk/res']
+            manifest.srcFile 'trunk/AndroidManifest.xml'
+            assets.srcDirs = ['trunk/assets']
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}

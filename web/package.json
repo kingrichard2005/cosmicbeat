@@ -1,0 +1,24 @@
+{
+  "name": "cosmicbeat-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:unit": "vitest run",
+    "test:playwright": "npx playwright test --project=chromium"
+  },
+  "dependencies": {
+    "howler": "^2.2.3",
+    "pixi.js": "^7.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.35.0",
+    "jsdom": "^27.3.0",
+    "typescript": "^5.0.0",
+    "vite": "^4.0.0",
+     "vitest": "^1.0.0",
+     "happy-dom": "^8.0.0"
+  }
+}

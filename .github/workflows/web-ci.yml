@@ -1,0 +1,40 @@
+name: Web CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: |
+          cd web
+          npm ci
+      - name: Build
+        run: |
+          cd web
+          npm run build
+      - name: Run Playwright tests
+        run: |
+          cd web
+          npm ci
+          npm run test:unit
+          npm run build
+          npm install -g http-server
+          npx playwright install --with-deps
+          # serve the built dist folder
+          nohup http-server ./dist -p 5173 >/dev/null 2>&1 &
+          # give server a moment
+          sleep 2
+          npx playwright test --project=chromium
+        env:
+          CI: true
